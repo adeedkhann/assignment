@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { Flame, Play, FileText, Video, ExternalLink, MoreHorizontal } from 'lucide-react';
 import CourseCard from '@/components/CourseCard';
 import { Course } from '@/types/database';
-
 interface BentoGridProps {
   courses: Course[];
 }
@@ -15,7 +14,7 @@ const containerVariants = {
     opacity: 1,
     transition: { staggerChildren: 0.08 }
   }
-};
+} as const;
 
 const tileVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -24,10 +23,10 @@ const tileVariants = {
     y: 0,
     transition: { type: 'spring', stiffness: 260, damping: 25 }
   }
-};
+} as const;
 
 const tileHover = { scale: 1.02, y: -2 };
-const tileHoverTransition = { type: 'spring', stiffness: 300, damping: 20 } as const; 
+const tileHoverTransition = { type: 'spring', stiffness: 300, damping: 20 } as const;
 
 export default function BentoGrid({ courses }: BentoGridProps) {
   const activityBlocks = Array.from({ length: 75 });
