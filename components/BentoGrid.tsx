@@ -27,7 +27,7 @@ const tileVariants = {
 };
 
 const tileHover = { scale: 1.02, y: -2 };
-const tileHoverTransition = { type: 'spring', stiffness: 300, damping: 20 };
+const tileHoverTransition = { type: 'spring', stiffness: 300, damping: 20 } as const; 
 
 export default function BentoGrid({ courses }: BentoGridProps) {
   const activityBlocks = Array.from({ length: 75 });
