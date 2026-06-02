@@ -17,23 +17,16 @@ export default function Sidebar() {
   const [isTablet, setIsTablet] = useState(false);
   const [activeTab, setActiveTab] = useState('dashboard');
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(min-width: 768px) and (max-width: 1023px)');
-
-    const handleChange = () => {
-      setIsTablet(mediaQuery.matches);
-    };
-
-    handleChange();
-
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener('change', handleChange);
-      return () => mediaQuery.removeEventListener('change', handleChange);
-    }
-
-    mediaQuery.addListener(handleChange);
-    return () => mediaQuery.removeListener(handleChange);
-  }, []);
+useEffect(() => {
+  const mediaQuery = window.matchMedia('(min-width: 768px) and (max-width: 1023px)');
+  
+  const handleChange = () => setIsTablet(mediaQuery.matches);
+  
+  handleChange();
+  mediaQuery.addEventListener('change', handleChange);
+  
+  return () => mediaQuery.removeEventListener('change', handleChange);
+}, []);
 
   const shouldCollapse = isTablet || isCollapsed;
 

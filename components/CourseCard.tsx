@@ -3,9 +3,8 @@
 import { motion } from 'framer-motion';
 import * as Icons from 'lucide-react';
 import { Course } from '@/types/database';
-const DynamicIcon = ({ name }: { name: string }) => {
 
-  
+const DynamicIcon = ({ name }: { name: string }) => {
   const normalizedName = name.charAt(0).toUpperCase() + name.slice(1);
   const IconComponent = (Icons as any)[normalizedName] || Icons.BookOpen;
   
@@ -19,7 +18,7 @@ const cardVariants = {
     y: 0,
     transition: { type: 'spring', stiffness: 260, damping: 25 }
   }
-};
+} as const;
 
 export default function CourseCard({ course }: { course: Course }) {
   return (
